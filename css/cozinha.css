@@ -30,6 +30,7 @@ body {
 
 .pedido {
     background-color: #F0EBE4;
+    border: 1px solid #E5DDD3;
     width: 100%;
     border-radius: 20px;
     max-width: 600px;
@@ -108,12 +109,14 @@ body {
 }
 
 .top-box {
+    position: relative;
     background-color: #FFFFFF;
     border-radius: 12px;
-    padding: 16px 20px;
+    padding: 16px 20px 16px 26px;
     display: flex;
     justify-content: space-between;
     flex-direction: column;
+    overflow: hidden;
 
     h2 {
         color: #222222;
@@ -122,16 +125,25 @@ body {
     }
 }
 
-.aguardando {
-    border-left: 6px solid #B10203;
+.top-box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 6px;
 }
 
-.preparando {
-    border-left: 6px solid #BC5515;
+.aguardando::before {
+    background-color: #B10203;
 }
 
-.concluido {
-    border-left: 6px solid #4C8D6F;
+.preparando::before {
+    background-color: #BC5515;
+}
+
+.concluido::before {
+    background-color: #4C8D6F;
 }
 
 .mesa-horario {
@@ -247,7 +259,7 @@ body {
     padding: 5px 40px;
     height: 50px;
     width: 100%;
-    cursor:  not-allowed;
+    cursor: not-allowed;
     display: flex;
     align-items: center;
     justify-content: center;

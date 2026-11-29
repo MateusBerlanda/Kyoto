@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin - Kyoto</title>
+    <title>Admin · Kyoto</title>
     <link rel="stylesheet" href="../css/painel-admin.css">
     <link rel="stylesheet" href="../css/header-admin.css">
     <link rel="stylesheet" href="../css/footer.css">
@@ -20,7 +20,7 @@
     <?php include "./view/header-admin.php" ?>
 
     <div class="top-adm">
-        <h1>Bem-vindo ao Painel Administrativo</h1>
+        <h1>Painel Administrativo dos produtos</h1>
         <p>Edite ou adicione produtos de forma eficiente.</p>
 
         <div class="btns-top">
@@ -77,101 +77,142 @@
         </div>
     </div>
 
-    <!-- MODAL ADICIONAR -->
+    <!-- MODAL EDITAR PRODUTO -->
+    <div class="modal-overlay" id="modalEditarProduto">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Editar Produto</h2>
+                <button type="button" class="btn-close-modal" aria-label="Fechar">&times;</button>
+            </div>
 
-    <div class="modal-overlay" id="modal-add">
-        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo-add">
-            <h2 id="modal-titulo-add" class="sr-only">Adicionar produto</h2>
-
-            <button type="button" class="modal-fechar" id="fechar-modal" aria-label="Fechar"><svg
-                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512">
-                    <path
-                        d="M310.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L160 210.7 54.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L114.7 256 9.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 301.3 265.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L205.3 256 310.6 150.6z" />
-                </svg></button>
-
-            <form class="modal-form" id="form-add">
-                <div class="modal-topo">
-                    <label class="foto">
-                        <span class="foto-preview" id="add-foto-preview">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24"
-                                fill="none" stroke="#6b5f57" stroke-width="1.5" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" />
-                                <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
-                                <circle cx="8.5" cy="8.5" r="1.5" />
-                                <line x1="19" y1="3" x2="19" y2="9" />
-                                <line x1="16" y1="6" x2="22" y2="6" />
+            <form class="modal-form">
+                <div class="form-top-grid">
+                    <div class="foto-upload-group">
+                        <label class="foto-box" for="inputFotoEditar">
+                            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#6b1d24"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="3" ry="3"></rect>
+                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                <polyline points="21 15 16 10 5 21"></polyline>
                             </svg>
-                        </span>
-                        <span class="foto-texto">Adicionar Foto</span>
-                        <input type="file" id="add-input-foto" accept="image/*" hidden>
-                    </label>
+                            <span>Editar Foto</span>
+                        </label>
+                        <input type="file" id="inputFotoEditar" accept="image/*" hidden>
+                    </div>
 
-                    <div class="campos">
-                        <input type="text" id="add-nome" placeholder="Nome do produto">
-                        <input type="text" id="add-categoria" placeholder="Categoria do produto">
-                        <input type="text" id="add-valor" placeholder="Valor">
-                        <input type="text" id="add-ingredientes" placeholder="Ingredientes">
+                    <div class="inputs-coluna">
+                        <div class="form-group">
+                            <label for="nomeProdutoEditar">Nome do produto</label>
+                            <input type="text" id="nomeProdutoEditar" placeholder="Ex: California Roll">
+                        </div>
+
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="categoriaProdutoEditar">Categoria</label>
+                                <select id="categoriaProdutoEditar">
+                                    <option value="">Selecione...</option>
+                                    <option value="sushis">Sushis</option>
+                                    <option value="temakis">Temakis</option>
+                                    <option value="bebidas">Bebidas</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="valorProdutoEditar">Valor (R$)</label>
+                                <input type="text" id="valorProdutoEditar" placeholder="0,00">
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <textarea id="add-descricao" placeholder="Descrição" rows="5"></textarea>
+                <div class="form-group">
+                    <label for="ingredientesProdutoEditar">Ingredientes</label>
+                    <input type="text" id="ingredientesProdutoEditar"
+                        placeholder="Ex: Arroz, alga nori, kani, manga e pepino">
+                </div>
 
-                <div class="btns-modal">
-                    <button type="button" class="btn-cancelar-add" id="cancelar-add">Cancelar</button>
+                <div class="form-group">
+                    <label for="descricaoProdutoEditar">Descrição</label>
+                    <textarea id="descricaoProdutoEditar" rows="3"
+                        placeholder="Detalhes adicionais do produto..."></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancelar">Cancelar</button>
+                    <button type="submit" class="btn-salvar">Salvar alterações</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL ADICIONAR PRODUTO -->
+    <div class="modal-overlay" id="modalAdicionarProduto">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Novo Produto</h2>
+                <button type="button" class="btn-close-modal" aria-label="Fechar">&times;</button>
+            </div>
+
+            <form class="modal-form">
+                <div class="form-top-grid">
+                    <div class="foto-upload-group">
+                        <label class="foto-box" for="inputFotoAdicionar">
+                            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#6b1d24"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="3" ry="3"></rect>
+                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                <polyline points="21 15 16 10 5 21"></polyline>
+                            </svg>
+                            <span>Adicionar Foto</span>
+                        </label>
+                        <input type="file" id="inputFotoAdicionar" accept="image/*" hidden>
+                    </div>
+
+                    <div class="inputs-coluna">
+                        <div class="form-group">
+                            <label for="nomeProdutoAdicionar">Nome do produto</label>
+                            <input type="text" id="nomeProdutoAdicionar" placeholder="Ex: California Roll">
+                        </div>
+
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="categoriaProdutoAdicionar">Categoria</label>
+                                <select id="categoriaProdutoAdicionar">
+                                    <option value="">Selecione...</option>
+                                    <option value="sushis">Sushis</option>
+                                    <option value="temakis">Temakis</option>
+                                    <option value="bebidas">Bebidas</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="valorProdutoAdicionar">Valor (R$)</label>
+                                <input type="text" id="valorProdutoAdicionar" placeholder="0,00">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="ingredientesProdutoAdicionar">Ingredientes</label>
+                    <input type="text" id="ingredientesProdutoAdicionar"
+                        placeholder="Ex: Arroz, alga nori, kani, manga e pepino">
+                </div>
+
+                <div class="form-group">
+                    <label for="descricaoProdutoAdicionar">Descrição</label>
+                    <textarea id="descricaoProdutoAdicionar" rows="3"
+                        placeholder="Detalhes adicionais do produto..."></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancelar">Cancelar</button>
                     <button type="submit" class="btn-salvar">Adicionar produto</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- MODAL EDITAR -->
-
-    <div class="modal-overlay" id="modal-editar">
-        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo-editar">
-            <h2 id="modal-titulo-editar" class="sr-only">Editar produto</h2>
-
-            <button type="button" class="modal-fechar" id="fechar-modal-editar" aria-label="Fechar"><svg
-                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512">
-                    <path
-                        d="M310.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L160 210.7 54.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L114.7 256 9.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 301.3 265.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L205.3 256 310.6 150.6z" />
-                </svg></button>
-
-            <form class="modal-form">
-                <div class="modal-topo">
-                    <label class="foto">
-                        <span class="foto-preview" id="edit-foto-preview">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24"
-                                fill="none" stroke="#6b5f57" stroke-width="1.5" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" />
-                                <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
-                                <circle cx="8.5" cy="8.5" r="1.5" />
-                                <line x1="19" y1="3" x2="19" y2="9" />
-                                <line x1="16" y1="6" x2="22" y2="6" />
-                            </svg>
-                        </span>
-                        <span class="foto-texto">Editar Foto</span>
-                        <input type="file" id="edit-input-foto" accept="image/*" hidden>
-                    </label>
-
-                    <div class="campos">
-                        <input type="text" placeholder="Nome do produto">
-                        <input type="text" placeholder="Categoria do produto">
-                        <input type="text" placeholder="Valor">
-                        <input type="text" placeholder="Ingredientes">
-                    </div>
-                </div>
-
-                <textarea placeholder="Descrição" rows="5"></textarea>
-
-                <div class="btns-modal">
-                    <button type="button" class="btn-cancelar-add" id="cancelar-editar">Cancelar</button>
-                    <button type="submit" class="btn-salvar">Salvar edições</button>
-                </div>
-            </form>
-        </div>
-    </div>
 
     <?php include "./view/footer.php" ?>
 

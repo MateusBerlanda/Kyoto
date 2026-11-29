@@ -1,25 +1,29 @@
-// MODAL ADICIONAR PRODUTO
-const modal = document.getElementById('modal-add');
-const btnAbrirModal = document.getElementById('btn-novo-produto');
-const btnFecharModal = document.getElementById('fechar-modal');
+document.addEventListener('DOMContentLoaded', () => {
+    const modalEditar = document.getElementById('modalEditarProduto');
+    const modalAdicionar = document.getElementById('modalAdicionarProduto');
+    const btnNovoProduto = document.getElementById('btn-novo-produto');
+    const listaProdutos = document.getElementById('lista-produtos');
 
-btnAbrirModal.addEventListener('click', () => {
-    modal.classList.add('aberto');
-});
+    btnNovoProduto.addEventListener('click', () => {
+        modalAdicionar.style.display = 'flex';
+    });
 
-btnFecharModal.addEventListener('click', () => {
-    modal.classList.remove('aberto');
-});
+    listaProdutos.addEventListener('click', (e) => {
+        if (e.target.closest('.btn-editar')) {
+            modalEditar.style.display = 'flex';
+        }
+    });
 
-// MODAL EDITAR PRODUTO
-const modaleditar = document.getElementById('modal-editar');
-const btnAbrirModaleditar = document.getElementById('btn-editar');
-const btnFecharModaleditar = document.getElementById('fechar-modal-editar');
+    document.querySelectorAll('.modal-overlay').forEach((modal) => {
+        const btnFechar = modal.querySelector('.btn-close-modal');
+        const btnCancelar = modal.querySelector('.btn-cancelar');
 
-btnAbrirModaleditar.addEventListener('click', () => {
-    modaleditar.classList.add('aberto');
-});
+        btnFechar.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
 
-btnFecharModaleditar.addEventListener('click', () => {
-    modaleditar .classList.remove('aberto');
+        btnCancelar.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+    });
 });

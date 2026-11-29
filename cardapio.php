@@ -6,7 +6,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cardápio - Kyoto</title>
+    <title>Cardápio · Kyoto</title>
     <link rel="stylesheet" href="../css/cardapio.css">
     <link rel="stylesheet" href="./css/header-cliente.css">
     <link rel="stylesheet" href="./css/footer.css">
@@ -21,7 +21,7 @@
 <body>
     <?php include "./view/header-cliente.php" ?>
 
-    <div class="produtos">
+    <!-- <div class="produtos">
         <?php foreach ($produtos as $produto): ?>
             <div class="produto-card">
                 <div class="produto-imagem">
@@ -42,42 +42,63 @@
                 </div>
             </div>
         <?php endforeach; ?>
-    </div>
-
-
-    <!-- 
-    <div class="produtos">
-        <div class="produto-card">
-
-            <div class="produto-imagem">
-                <span class="quantidade">
-                    <img src="img/layers.svg" alt="layers" class="layers">
-                    <p>8 peças</p>
-                </span>
-
-                <img src="img-produtos/California Roll.png" alt="California Roll" class="imagem-produto">
-            </div>
-
-            <div class="produto-info">
-                <h2>California Roll</h2>
-
-                <p>
-                    O California Roll (Uramaki Califórnia) é um estilo
-                    de sushi invertido que se tornou um dos pratos mais
-                    populares da culinária fusion ocidental-asiática.
-                </p>
-
-                <div class="produto-acoes">
-                    <strong>R$ 34,90</strong>
-
-                    <button>Adicionar pedido</button>
-                </div>
-            </div>
-
-        </div>  
-        
     </div> -->
 
+    <main class="container-cardapio">
+        <section class="filtros-cardapio">
+            <div class="busca-box">
+                <input type="text" id="campo-busca"
+                    placeholder="Buscar prato">
+                <svg class="lupa" aria-hidden="true" role="img" xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 512 512">
+                    <path fill="currentColor"
+                        d="M508.5 481.6l-129-129c-2.3-2.3-5.3-3.5-8.5-3.5h-10.3C395 312 416 262.5 416 208 416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c54.5 0 104-21 141.1-55.2V371c0 3.2 1.3 6.2 3.5 8.5l129 129c4.7 4.7 12.3 4.7 17 0l9.9-9.9c4.7-4.7 4.7-12.3 0-17zM208 384c-97.3 0-176-78.7-176-176S110.7 32 208 32s176 78.7 176 176-78.7 176-176 176z">
+                    </path>
+                </svg>
+            </div>
+
+            <div class="categorias-pills" id="filtro-categorias">
+                <button type="button" class="pill active" data-categoria="todos">Todos</button>
+                <button type="button" class="pill" data-categoria="rolls">Sushis & Rolls</button>
+                <button type="button" class="pill" data-categoria="sashimis">Sashimis</button>
+                <button type="button" class="pill" data-categoria="quentes">Pratos Quentes</button>
+                <button type="button" class="pill" data-categoria="combinados">Combinados</button>
+                <button type="button" class="pill" data-categoria="bebidas">Bebidas</button>
+            </div>
+        </section>
+
+        <p id="sem-resultados" style="display: none; text-align: center; padding: 40px; color: #666;">
+            Nenhum prato encontrado com esses filtros.
+        </p>
+
+        <div class="produtos">
+            <div class="produto-card">
+                <div class="produto-imagem">
+                    <span class="quantidade">
+                        <img src="img/layers.svg" alt="Ícone peças" class="layers">
+                        <span>8 peças</span>
+                    </span>
+                    <img src="img-produtos/California Roll.png" alt="California Roll" class="imagem-produto">
+                </div>
+
+                <div class="produto-info">
+                    <div class="produto-texto">
+                        <h2>California Roll</h2>
+                        <p>
+                            O California Roll (Uramaki Califórnia) é um estilo
+                            de sushi invertido que se tornou um dos pratos mais
+                            populares da culinária fusion ocidental-asiática.
+                        </p>
+                    </div>
+
+                    <div class="produto-acoes">
+                        <strong>R$ 34,90</strong>
+                        <button type="button">Adicionar ao pedido</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
     <?php include "./view/footer.php" ?>
 </body>
 

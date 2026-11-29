@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
+
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Produto</title>
+    <title>Produto · Kyoto</title>
     <link rel="stylesheet" href="../css/produto.css">
     <link rel="stylesheet" href="../css/header-admin.css">
     <link rel="stylesheet" href="../css/footer.css">
@@ -16,7 +17,11 @@
         rel="stylesheet">
 </head>
 
+
 <body>
+    <?php include "./view/header-cliente.php" ?>
+
+
     <main class="produto-container">
         <a href="#" class="voltar"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -57,9 +62,11 @@
                 </div>
                 <textarea placeholder="Digite sua observação"></textarea>
                 <div class="quantidade">
-                    <button type="button">-</button>
-                    <span>1</span>
-                    <button type="button">+</button>
+
+                    <button type="button" id="btn-menos">-</button>
+                    <span id="valor">1</span>
+                    <button type="button" id="btn-mais">+</button>
+
                     <button type="button" class="adicionar">
                         <span>Adicionar pedido</span>
                         <span class="valor">R$ 34,90</span>
@@ -69,6 +76,43 @@
         </section>
     </main>
 
+
+    <?php include "./view/footer.php" ?>
 </body>
+
+
+<script>
+    const btnMenos = document.getElementById("btn-menos");
+    const btnMais = document.getElementById("btn-mais");
+    const valorEl = document.getElementById("valor");
+
+
+    let valor = 1;
+    const valorMinimo = 1;
+
+
+    function atualizarTela() {
+        valorEl.textContent = valor;
+        btnMenos.disabled = valor <= valorMinimo;
+    }
+
+
+    btnMais.addEventListener("click", () => {
+        valor += 1;
+        atualizarTela();
+    });
+
+
+    btnMenos.addEventListener("click", () => {
+        if (valor > valorMinimo) {
+            valor -= 1;
+            atualizarTela();
+        }
+    });
+
+    atualizarTela();
+
+</script>
+
 
 </html>
