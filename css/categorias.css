@@ -8,6 +8,13 @@
 body {
     background-color: #f8f5f3;
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    width: 100%;
+    flex: 1;
 }
 
 .top-adm {
@@ -67,7 +74,7 @@ body {
 .categorias {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 24px;
+    gap: 30px;
     padding: 24px;
 }
 
@@ -81,6 +88,7 @@ body {
     box-shadow: rgba(100, 100, 111, 0.15) 0px 7px 24px 0px;
     padding: 20px 24px;
     transition: 0.2s;
+    height: 120px;
 
     &:hover {
         box-shadow: #701c272e 0px 10px 28px 0px;

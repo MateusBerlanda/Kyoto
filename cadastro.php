@@ -2,11 +2,9 @@
 session_start();
 require_once "data/conexao.php";
 
-// Verifica se já existe algum funcionário cadastrado
 $resTotal = $conn->query("SELECT COUNT(*) AS total FROM funcionarios");
 $totalFuncionarios = (int) $resTotal->fetch_assoc()['total'];
 
-// Se já existe cadastro no sistema, só permite acesso para administração logada
 if ($totalFuncionarios > 0) {
   if (!isset($_SESSION['id_funcionario']) || $_SESSION['setor'] !== 'administracao') {
     header("Location: login.php");
@@ -35,7 +33,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   } elseif ($senha !== $confirmar) {
     $erro = "As senhas não coincidem!";
   } else {
-    // Verifica se o e-mail já existe
     $stmtCheck = $conn->prepare("SELECT id_funcionario FROM funcionarios WHERE email = ?");
     $stmtCheck->bind_param("s", $email);
     $stmtCheck->execute();
@@ -50,7 +47,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       $stmt->bind_param("ssss", $nome, $setor, $email, $senhaHash);
 
       if ($stmt->execute()) {
-        // Se era o primeiro cadastro do sistema, manda direto para o login
         if ($totalFuncionarios === 0) {
           header("Location: login.php?cadastrado=1");
           exit;
@@ -111,9 +107,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           <select id="setor" name="setor" required>
             <option value="" disabled <?= empty($_POST['setor']) ? 'selected' : '' ?>>Selecione seu setor</option>
             <option value="Mesa" <?= (($_POST['setor'] ?? '') === 'Mesa') ? 'selected' : '' ?>>Mesa</option>
-            <option value="cozinha" <?= (($_POST['setor'] ?? '') === 'cozinha') ? 'selected' : '' ?>>Cozinha</option>
-            <option value="administracao" <?= (($_POST['setor'] ?? '') === 'administracao') ? 'selected' : '' ?>>
-              Administração</option>
+            <option value="Cozinha" <?= (($_POST['setor'] ?? '') === 'Cozinha') ? 'selected' : '' ?>>Cozinha</option>
+            <option value="Administracao" <?= (($_POST['setor'] ?? '') === 'Administracao') ? 'selected' : '' ?>
+              >Administração</option>
+            <option value="Garcom" <?= (($_POST['setor'] ?? '') === 'Garcom') ? 'selected' : '' ?>>Garçom</option>
           </select>
         </div>
       </div>

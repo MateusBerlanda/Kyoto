@@ -1,5 +1,23 @@
-<?php include "./data/produtos.php" ?>
+<?php
+require_once 'data/conexao.php';
 
+// 1. Busca as categorias ativas para montar os botões de filtro
+$sqlCategorias = "SELECT id_categoria, nome FROM categorias WHERE status = 'ativo' ORDER BY id_categoria ASC";
+$resCategorias = $conn->query($sqlCategorias);
+$categorias = $resCategorias ? $resCategorias->fetch_all(MYSQLI_ASSOC) : [];
+
+// 2. Busca os produtos ativos trazendo o nome da categoria via JOIN
+$sql = "SELECT p.*, c.nome AS categoria_nome 
+        FROM produtos p 
+        LEFT JOIN categorias c ON p.id_categoria = c.id_categoria 
+        WHERE p.status = 'ativo'
+        ORDER BY p.id_produto DESC";
+$resultado = $conn->query($sql);
+
+if (!$resultado) {
+    die("Erro na consulta: " . $conn->error);
+}
+?>
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -7,9 +25,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cardápio · Kyoto</title>
-    <link rel="stylesheet" href="../css/cardapio.css">
-    <link rel="stylesheet" href="./css/header-cliente.css">
-    <link rel="stylesheet" href="./css/footer.css">
+    <link rel="stylesheet" href="css/cardapio.css">
+    <link rel="stylesheet" href="css/header-cliente.css">
+    <link rel="stylesheet" href="css/footer.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -21,34 +39,10 @@
 <body>
     <?php include "./view/header-cliente.php" ?>
 
-    <!-- <div class="produtos">
-        <?php foreach ($produtos as $produto): ?>
-            <div class="produto-card">
-                <div class="produto-imagem">
-                    <span class="quantidade">
-                        <img src="img/layers.svg" alt="layers" class="layers">
-                        <p>8 peças</p>
-                    </span>
-                    <img src="<?php echo $produto['imagem']; ?>" alt="<?php echo $produto['nome']; ?>"
-                        class="imagem-produto">
-                </div>
-                <div class="produto-info">
-                    <h2><?php echo $produto['nome']; ?></h2>
-                    <p><?php echo $produto['descricao']; ?></p>
-                    <div class="produto-acoes">
-                        <strong>R$ <?php echo number_format($produto['preco'], 2, ',', '.'); ?></strong>
-                        <button>Adicionar ao Pedido</button>
-                    </div>
-                </div>
-            </div>
-        <?php endforeach; ?>
-    </div> -->
-
     <main class="container-cardapio">
         <section class="filtros-cardapio">
             <div class="busca-box">
-                <input type="text" id="campo-busca"
-                    placeholder="Buscar prato">
+                <input type="text" id="campo-busca" placeholder="Buscar prato">
                 <svg class="lupa" aria-hidden="true" role="img" xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 512 512">
                     <path fill="currentColor"
@@ -59,11 +53,11 @@
 
             <div class="categorias-pills" id="filtro-categorias">
                 <button type="button" class="pill active" data-categoria="todos">Todos</button>
-                <button type="button" class="pill" data-categoria="rolls">Sushis & Rolls</button>
-                <button type="button" class="pill" data-categoria="sashimis">Sashimis</button>
-                <button type="button" class="pill" data-categoria="quentes">Pratos Quentes</button>
-                <button type="button" class="pill" data-categoria="combinados">Combinados</button>
-                <button type="button" class="pill" data-categoria="bebidas">Bebidas</button>
+                <?php foreach ($categorias as $cat): ?>
+                    <button type="button" class="pill" data-categoria="<?= (int) $cat['id_categoria'] ?>">
+                        <?= htmlspecialchars($cat['nome']) ?>
+                    </button>
+                <?php endforeach; ?>
             </div>
         </section>
 
@@ -71,35 +65,125 @@
             Nenhum prato encontrado com esses filtros.
         </p>
 
+        <!-- Produtos -->
         <div class="produtos">
-            <div class="produto-card">
-                <div class="produto-imagem">
-                    <span class="quantidade">
-                        <img src="img/layers.svg" alt="Ícone peças" class="layers">
-                        <span>8 peças</span>
-                    </span>
-                    <img src="img-produtos/California Roll.png" alt="California Roll" class="imagem-produto">
-                </div>
+            <?php if ($resultado->num_rows > 0): ?>
+                <?php while ($produto = $resultado->fetch_assoc()): ?>
+                    <?php
+                    $idProduto = (int) $produto['id_produto'];
+                    $imgSrc = $produto['imagem'] ?? '';
+                    if ($imgSrc !== '' && !str_starts_with($imgSrc, 'img-produtos/')) {
+                        $imgSrc = 'img-produtos/' . ltrim($imgSrc, '/');
+                    }
+                    ?>
 
-                <div class="produto-info">
-                    <div class="produto-texto">
-                        <h2>California Roll</h2>
-                        <p>
-                            O California Roll (Uramaki Califórnia) é um estilo
-                            de sushi invertido que se tornou um dos pratos mais
-                            populares da culinária fusion ocidental-asiática.
-                        </p>
+                    <div class="produto-card" data-categoria="<?= (int) ($produto['id_categoria'] ?? 0) ?>">
+                        <div class="produto-imagem">
+                            <?php if (!empty($produto['quantidade'])): ?>
+                                <?php
+                                $qtd = (int) $produto['quantidade'];
+                                $un = $produto['unidade'] ?? 'pecas';
+
+                                $textoMedida = match ($un) {
+                                    'pecas' => $qtd . ($qtd === 1 ? ' peça' : ' peças'),
+                                    'unidade' => $qtd . ($qtd === 1 ? ' unidade' : ' unidades'),
+                                    'porcao' => $qtd . ($qtd === 1 ? ' porção' : ' porções'),
+                                    'ml' => $qtd . ' ml',
+                                    'g' => $qtd . ' g',
+                                    default => $qtd . ' ' . htmlspecialchars($un),
+                                };
+                                ?>
+                                <span class="quantidade">
+                                    <img src="img/layers.svg" alt="Ícone quantidade" class="layers">
+                                    <span><?= $textoMedida ?></span>
+                                </span>
+                            <?php endif; ?>
+
+                            <a href="produto.php?id=<?= $idProduto ?>">
+                                <img src="<?= htmlspecialchars($imgSrc) ?>" alt="<?= htmlspecialchars($produto['nome']) ?>"
+                                    class="imagem-produto">
+                            </a>
+                        </div>
+
+                        <div class="produto-info">
+                            <div class="produto-texto">
+                                <h2>
+                                    <a href="produto.php?id=<?= $idProduto ?>" style="text-decoration: none; color: inherit;">
+                                        <?= htmlspecialchars($produto['nome']) ?>
+                                    </a>
+                                </h2>
+                                <p><?= htmlspecialchars($produto['descricao']) ?></p>
+                            </div>
+
+                            <div class="produto-acoes">
+                                <strong>R$ <?= number_format($produto['preco'], 2, ',', '.') ?></strong>
+                                <button type="button" onclick="window.location.href='produto.php?id=<?= $idProduto ?>'">
+                                    Adicionar ao pedido
+                                </button>
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="produto-acoes">
-                        <strong>R$ 34,90</strong>
-                        <button type="button">Adicionar ao pedido</button>
-                    </div>
-                </div>
-            </div>
+                <?php endwhile; ?>
+            <?php endif; ?>
         </div>
     </main>
+
     <?php include "./view/footer.php" ?>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const campoBusca = document.getElementById('campo-busca');
+            const botoesCategoria = document.querySelectorAll('#filtro-categorias .pill');
+            const cardsProdutos = document.querySelectorAll('.produto-card');
+            const msgSemResultados = document.getElementById('sem-resultados');
+
+            let categoriaAtiva = 'todos';
+
+            function normalizarTexto(texto) {
+                return texto
+                    .toLowerCase()
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '')
+                    .trim();
+            }
+
+            function filtrarProdutos() {
+                const termoBusca = normalizarTexto(campoBusca.value);
+                let visiveis = 0;
+
+                cardsProdutos.forEach(card => {
+                    const categoriaCard = card.getAttribute('data-categoria');
+                    const nomePrato = normalizarTexto(card.querySelector('h2')?.textContent || '');
+                    const descricaoPrato = normalizarTexto(card.querySelector('p')?.textContent || '');
+
+                    const bateCategoria = (categoriaAtiva === 'todos') || (categoriaCard === categoriaAtiva);
+                    const bateTexto = nomePrato.includes(termoBusca) || descricaoPrato.includes(termoBusca);
+
+                    if (bateCategoria && bateTexto) {
+                        card.style.display = '';
+                        visiveis++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                msgSemResultados.style.display = (visiveis === 0) ? 'block' : 'none';
+            }
+
+            campoBusca.addEventListener('input', filtrarProdutos);
+
+            botoesCategoria.forEach(botao => {
+                botao.addEventListener('click', () => {
+                    botoesCategoria.forEach(b => b.classList.remove('active'));
+                    botao.classList.add('active');
+
+                    categoriaAtiva = botao.getAttribute('data-categoria');
+                    filtrarProdutos();
+                });
+            });
+        });
+    </script>
 </body>
 
 </html>

@@ -7,8 +7,17 @@
 
 body {
     background-color: #f8f5f3;
-    color: #141414;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
+
+main {
+    width: 100%;
+    flex: 1;
+    padding: 20px;
+}
+
 
 .filtros-cardapio {
     display: flex;

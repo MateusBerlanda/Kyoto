@@ -5,4 +5,5 @@
         <a href="vendas.php">Vendas</a>
         <a href="categorias.php">Categorias</a>
     </nav>
+    <button class="sair">Sair</button>
 </header>

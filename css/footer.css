@@ -1,7 +1,8 @@
 footer{
-    background: #B10203;
+    background: #950001;
     color: #fff;
     text-align: center;
     width: 100%;
-    padding: 20px 0;
+    padding: 10px 0;
+    font-size: 13px;
 }

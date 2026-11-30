@@ -3,7 +3,7 @@
 $host = "localhost";
 $dbname = "Kyoto";
 $user = "root";
-$password = "root"; // Se usar XAMPP padrão sem senha, troque para ""
+$password = "root";
 
 $conn = new mysqli($host, $user, $password, $dbname);
 

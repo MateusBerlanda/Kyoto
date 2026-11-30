@@ -7,6 +7,14 @@
 
 body {
     background-color: #f8f5f3;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    width: 100%;
+    flex: 1;
 }
 
 .top-adm {
@@ -290,4 +298,114 @@ body {
     &:hover {
         background-color: #8a2432;
     }
+}
+
+.detalhes-mesa {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.mesa.inativa {
+    opacity: 0.72;
+    border-color: #b5a8a9;
+}
+
+.badge-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 999px;
+}
+
+.badge-status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.badge-status.ativo {
+    background-color: #e6f6ec;
+    color: #166534;
+}
+
+.badge-status.ativo::before {
+    background-color: #16a34a;
+}
+
+.badge-status.inativo {
+    background-color: #fbeaea;
+    color: #991b1b;
+}
+
+.badge-status.inativo::before {
+    background-color: #dc2626;
+}
+
+.status-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.status-option {
+    cursor: pointer;
+    position: relative;
+}
+
+.status-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.status-option .status-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    border-radius: 10px;
+    border: 1.5px solid #d6cfca;
+    background-color: #f8f5f3;
+    color: #555;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.status-option .status-pill::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: #aaa;
+    transition: background-color 0.2s ease;
+}
+
+.status-option input[type="radio"]:checked+.status-pill.ativo {
+    background-color: #e6f6ec;
+    border-color: #16a34a;
+    color: #166534;
+    box-shadow: 0 2px 8px rgba(22, 163, 74, 0.15);
+}
+
+.status-option input[type="radio"]:checked+.status-pill.ativo::before {
+    background-color: #16a34a;
+}
+
+.status-option input[type="radio"]:checked+.status-pill.inativo {
+    background-color: #fbeaea;
+    border-color: #dc2626;
+    color: #991b1b;
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.15);
+}
+
+.status-option input[type="radio"]:checked+.status-pill.inativo::before {
+    background-color: #dc2626;
 }

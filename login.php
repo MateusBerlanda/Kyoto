@@ -28,10 +28,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $_SESSION['setor'] = $funcionario['setor'];
 
     // Redireciona conforme o setor
-    if ($funcionario['setor'] === 'administracao') {
+    if ($funcionario['setor'] === 'Administracao') {
       header("Location: categorias.php");
-    } elseif ($funcionario['setor'] === 'cozinha') {
+    } elseif ($funcionario['setor'] === 'Cozinha') {
       header("Location: cozinha.php");
+    } elseif ($funcionario['setor'] === 'Garcom') {
+      header("Location: mesas.php");
     } else {
       header("Location: cardapio.php");
     }
@@ -40,6 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $stmt->close();
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -87,11 +90,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="campo">
           <label for="setor">Setor</label>
           <select id="setor" name="setor" required>
-            <option value="" disabled <?= empty($_POST['setor']) ? 'selected' : '' ?>>Selecione seu setor</option>
-            <option value="Mesa" <?= (($_POST['setor'] ?? '') === 'Mesa') ? 'selected' : '' ?>>Mesa</option>
-            <option value="cozinha" <?= (($_POST['setor'] ?? '') === 'cozinha') ? 'selected' : '' ?>>Cozinha</option>
-            <option value="administracao" <?= (($_POST['setor'] ?? '') === 'administracao') ? 'selected' : '' ?>>
-              Administração</option>
+            <option value="" disabled selected>Selecione seu setor</option>
+            <option value="Mesa">Mesa</option>
+            <option value="Cozinha">Cozinha</option>
+            <option value="Administracao">Administração</option>
+            <option value="Garcom">Garçom</option>
           </select>
         </div>
       </div>
