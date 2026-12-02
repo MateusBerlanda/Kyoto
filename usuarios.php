@@ -1,5 +1,6 @@
 <?php
 require_once "data/conexao.php";
+require_once "data/auth-admin.php";
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $acao = $_POST['acao'] ?? '';
@@ -53,7 +54,7 @@ $setores = [
 </head>
 
 <body>
-    <?php include "./view/header-admin.php"; ?>
+    <?php include "./view/header-admin.php" ?>
 
     <main>
         <div class="top-adm">

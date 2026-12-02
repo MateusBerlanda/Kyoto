@@ -3,44 +3,73 @@ session_start();
 require_once "data/conexao.php";
 
 $erro = "";
+$abaAtiva = $_POST['tipo_login'] ?? 'funcionario';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-  $email = trim($_POST['email'] ?? '');
-  $setor = $_POST['setor'] ?? '';
-  $senha = $_POST['senha'] ?? '';
+  $tipoLogin = $_POST['tipo_login'] ?? 'funcionario';
 
-  $stmt = $conn->prepare("SELECT id_funcionario, nome, setor, senha, ativo FROM funcionarios WHERE email = ?");
-  $stmt->bind_param("s", $email);
-  $stmt->execute();
-  $resultado = $stmt->get_result();
-  $funcionario = $resultado->fetch_assoc();
+  if ($tipoLogin === 'funcionario') {
+    $email = trim($_POST['email'] ?? '');
+    $setor = $_POST['setor'] ?? '';
+    $senha = $_POST['senha'] ?? '';
 
-  $setorBanco = strtolower($funcionario['setor'] ?? '');
-  $setorForm = strtolower($setor);
+    $stmt = $conn->prepare("SELECT id_funcionario, nome, setor, senha, ativo FROM funcionarios WHERE email = ?");
+    $stmt->bind_param("s", $email);
+    $stmt->execute();
+    $resultado = $stmt->get_result();
+    $funcionario = $resultado->fetch_assoc();
 
-  if (!$funcionario || $senha !== $funcionario['senha']) {
-    $erro = "E-mail ou senha incorretos.";
-  } elseif ($funcionario['ativo'] != 1) {
-    $erro = "Este usuário está bloqueado. Fale com a administração.";
-  } elseif ($setorBanco !== $setorForm) {
-    $erro = "O setor selecionado não corresponde ao seu cadastro.";
-  } else {
-    $_SESSION['id_funcionario'] = $funcionario['id_funcionario'];
-    $_SESSION['nome_funcionario'] = $funcionario['nome'];
-    $_SESSION['setor'] = $setorBanco;
+    $setorBanco = strtolower($funcionario['setor'] ?? '');
+    $setorForm = strtolower($setor);
 
-    if ($setorBanco === 'administracao') {
-      header("Location: categorias.php");
-    } elseif ($setorBanco === 'cozinha') {
-      header("Location: cozinha.php");
-    } elseif ($setorBanco === 'garcom') {
-      header("Location: garcom.php");
+    if (!$funcionario || $senha !== $funcionario['senha']) {
+      $erro = "E-mail ou senha incorretos.";
+    } elseif ($funcionario['ativo'] != 1) {
+      $erro = "Este usuário está bloqueado. Fale com a administração.";
+    } elseif ($setorBanco !== $setorForm) {
+      $erro = "O setor selecionado não corresponde ao seu cadastro.";
     } else {
-      header("Location: cardapio.php");
+      $_SESSION['id_funcionario'] = $funcionario['id_funcionario'];
+      $_SESSION['nome_funcionario'] = $funcionario['nome'];
+      $_SESSION['setor'] = $setorBanco;
+
+      if ($setorBanco === 'administracao') {
+        header("Location: categorias.php");
+      } elseif ($setorBanco === 'cozinha') {
+        header("Location: cozinha.php");
+      } elseif ($setorBanco === 'garcom') {
+        header("Location: garcom.php");
+      } else {
+        header("Location: carrossel.php");
+      }
+      exit;
     }
-    exit;
+    $stmt->close();
+
+  } elseif ($tipoLogin === 'mesa') {
+    $mesaDigitada = trim($_POST['mesa'] ?? '');
+    $senhaMesa = $_POST['senha_mesa'] ?? '';
+
+    $stmt = $conn->prepare("SELECT id_mesa, nome_mesa, senha_mesa, status_mesa FROM mesas WHERE nome_mesa = ?");
+    $stmt->bind_param("s", $mesaDigitada);
+    $stmt->execute();
+    $resultado = $stmt->get_result();
+    $mesa = $resultado->fetch_assoc();
+
+    if (!$mesa || $senhaMesa !== $mesa['senha_mesa']) {
+      $erro = "Mesa ou senha incorretos.";
+    } elseif (strtolower($mesa['status_mesa']) !== 'ativa') {
+      $erro = "Esta mesa está inativa. Chame um atendente.";
+    } else {
+      $_SESSION['id_mesa'] = $mesa['id_mesa'];
+      $_SESSION['nome_mesa'] = $mesa['nome_mesa'];
+      $_SESSION['setor'] = 'cliente';
+
+      header("Location: carrossel.php");
+      exit;
+    }
+    $stmt->close();
   }
-  $stmt->close();
 }
 ?>
 
@@ -62,23 +91,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <body>
   <main>
-    <h1 class="titulo">Login de administração</h1>
+    <h1 class="titulo" id="titulo-login">Login de administração</h1>
 
     <?php if (isset($_GET['cadastrado'])): ?>
-        <p
-          style="background:#dcfce7; color:#166534; padding:10px 14px; border-radius:8px; margin-bottom:14px; font-size:14px;">
-          Cadastro realizado! Faça login para continuar.
-        </p>
+      <p
+        style="background:#dcfce7; color:#166534; padding:10px 14px; border-radius:8px; margin-bottom:14px; font-size:14px;">
+        Cadastro realizado! Faça login para continuar.
+      </p>
     <?php endif; ?>
 
     <?php if ($erro): ?>
-        <p
-          style="background:#fee2e2; color:#991b1b; padding:10px 14px; border-radius:8px; margin-bottom:14px; font-size:14px;">
-          <?= htmlspecialchars($erro) ?>
-        </p>
+      <p
+        style="background:#fee2e2; color:#991b1b; padding:10px 14px; border-radius:8px; margin-bottom:14px; font-size:14px;">
+        <?= htmlspecialchars($erro) ?>
+      </p>
     <?php endif; ?>
 
-    <form class="form" action="login.php" method="post">
+    <!-- FORM FUNCIONÁRIO -->
+
+    <form id="form-funcionario" class="form" action="login.php" method="post"
+      style="<?= $abaAtiva === 'mesa' ? 'display: none !important;' : '' ?>">
+      <input type="hidden" name="tipo_login" value="funcionario">
 
       <div class="linha">
         <div class="campo">
@@ -125,7 +158,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <button class="btn" type="submit">Entrar</button>
     </form>
 
-    <a href="cadastro.php" class="btn-cadastre">Não possui conta? Faça cadastro aqui!</a>
+    <!-- FORM MESAS -->
+    <form id="form-mesa" class="form" action="login.php" method="post"
+      style="<?= $abaAtiva === 'mesa' ? '' : 'display: none !important;' ?>">
+      <input type="hidden" name="tipo_login" value="mesa">
+
+      <div class="campo">
+        <label for="mesa">Nome e número da mesa</label>
+        <input id="mesa" name="mesa" type="text" placeholder="Ex: Mesa 01 ou 1"
+          value="<?= htmlspecialchars($_POST['mesa'] ?? '') ?>" required>
+      </div>
+
+      <div class="campo">
+        <label for="senha_mesa">Senha da mesa</label>
+        <div class="senha-wrapper">
+          <input type="password" id="senha_mesa" name="senha_mesa" required placeholder="Digite a senha da mesa">
+        </div>
+      </div>
+
+      <button class="btn" type="submit">Entrar na mesa</button>
+    </form>
+
+    <div class="links">
+      <a href="cadastro.php" id="link-cadastro" class="btn-cadastre"
+        style="<?= $abaAtiva === 'mesa' ? 'display: none !important;' : '' ?>">
+        Não possui conta? Faça cadastro aqui!
+      </a>
+
+      <button type="button" id="btn-alternar-login" class="btn-cadastre">
+        É cliente? Faça Login aqui!
+      </button>
+    </div>
 
   </main>
 
@@ -144,6 +207,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         inputSenha.type = 'password';
         olhoAberto.style.display = 'none';
         olhoFechado.style.display = 'block';
+      }
+    });
+
+    const btnAlternar = document.getElementById('btn-alternar-login');
+    const formFuncionario = document.getElementById('form-funcionario');
+    const formMesa = document.getElementById('form-mesa');
+    const tituloLogin = document.getElementById('titulo-login');
+    const linkCadastro = document.getElementById('link-cadastro');
+
+    btnAlternar.addEventListener('click', function () {
+      const mesaEstaVisivel = formMesa.style.display !== 'none';
+
+      if (mesaEstaVisivel) {
+        // Volta para Funcionário/Admin
+        formMesa.style.setProperty('display', 'none', 'important');
+        formFuncionario.style.display = '';
+        tituloLogin.textContent = 'Login de administração';
+        linkCadastro.style.display = '';
+        btnAlternar.textContent = 'É cliente? Faça Login aqui!';
+      } else {
+        // Muda para Cliente (Mesa)
+        formFuncionario.style.setProperty('display', 'none', 'important');
+        formMesa.style.display = '';
+        tituloLogin.textContent = 'Login da mesa';
+        linkCadastro.style.setProperty('display', 'none', 'important');
+        btnAlternar.textContent = 'É funcionário/admin? Faça Login aqui!';
       }
     });
   </script>

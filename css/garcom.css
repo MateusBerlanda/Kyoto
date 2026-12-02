@@ -44,7 +44,6 @@ main.container {
     margin-bottom: 24px;
 }
 
-/* Grid de cartões das mesas */
 .grid-mesas {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -63,7 +62,6 @@ main.container {
 }
 
 .card-mesa:hover {
-    transform: translateY(-2px);
     box-shadow: 0 6px 16px rgba(120, 28, 36, 0.1);
 }
 
@@ -103,7 +101,6 @@ main.container {
     color: #2e6f40;
 }
 
-/* Caixa de consumo atual */
 .box-consumo {
     display: flex;
     justify-content: space-between;
@@ -139,7 +136,6 @@ main.container {
     background-color: #5c1319;
 }
 
-/* Modal Fechar Conta */
 .modal-overlay {
     display: none;
     position: fixed;

@@ -235,6 +235,12 @@ body {
     font-size: 17px;
     font-weight: 700;
     cursor: pointer;
+    margin-top: 24px;
+    transition: background-color 0.2s;
+
+    &:hover {
+        background-color: #9e0202;
+    }
 }
 
 .btn-finalizar:disabled {
@@ -243,7 +249,7 @@ body {
 }
 
 .msg-enviado {
-    background-color: #fff;
+    background-color: #4c8d6f3b;
     border: 2px dotted #4C8D6F;
     border-radius: 20px;
     padding: 50px 30px;

@@ -19,9 +19,9 @@
             <div class="carousel-item fundo-vermelho">
                 <div class="itens-carrossel">
                     <div class="texts-carrossel">
-                        <h1 class="h1-fvermelho">Título do Slide 1</h1>
-                        <p class="p-fvermelho">Descrição do primeiro slide com fundo vermelho e texto branco.</p>
-                        <a href="#"><button class="btn-carrossel-vermelho">Saiba Mais</button></a>
+                        <h1 class="h1-fvermelho">O sabor do Japão na sua mesa.</h1>
+                        <p class="p-fvermelho">Ingredientes frescos, combinações especiais e muito carinho em cada peça.</p>
+                        <a href="cardapio.php"><button class="btn-carrossel-vermelho">Explorar Cardápio</button></a>
                     </div>
                     <img src="img/sushi-hashis.png" class="img-carrossel1">
                 </div>
@@ -30,9 +30,9 @@
             <div class="carousel-item fundo-branco">
                 <div class="itens-carrossel">
                     <div class="texts-carrossel">
-                        <h1 class="h1-fbranco">Título do Slide 2</h1>
-                        <p class="p-fbranco">Descrição do segundo slide com fundo branco e texto vermelho.</p>
-                        <a href="#"><button class="btn-carrossel-branco">Ver Agora</button></a>
+                        <h1 class="h1-fbranco">A arte do sushi em cada detalhe.</h1>
+                        <p class="p-fbranco">Salmão premium, arroz no ponto perfeito e um toque de tradição oriental para você.</p>
+                        <a href="cardapio.php"><button class="btn-carrossel-branco">Explorar Cardápio</button></a>
                     </div>
                     <img src="img/sushi-bowl.png" class="img-carrossel2">
                 </div>
@@ -41,9 +41,9 @@
             <div class="carousel-item fundo-vermelho">
                 <div class="itens-carrossel">
                     <div class="texts-carrossel">
-                        <h1 class="h1-fvermelho">Título do Slide 3</h1>
-                        <p class="p-fvermelho">Descrição do terceiro slide com entrada pelo canto superior direito.</p>
-                        <a href="#"><button class="btn-carrossel-vermelho">Conferir</button></a>
+                        <h1 class="h1-fvermelho">Deixe seu dia mais delicioso</h1>
+                        <p class="p-fvermelho">O melhor da culinária japonesa preparado na hora, pronto para surpreender seu paladar.</p>
+                        <a href="cardapio.php"><button class="btn-carrossel-vermelho">Explorar Cardápio</button></a>
                     </div>
                     <img src="img/sushi-hashi2.png" class="img-carrossel3">
                 </div>
@@ -52,9 +52,9 @@
             <div class="carousel-item fundo-branco">
                 <div class="itens-carrossel">
                     <div class="texts-carrossel">
-                        <h1 class="h1-fbranco">Título do Slide 4</h1>
-                        <p class="p-fbranco">Descrição do quarto slide com animação de crescimento na imagem.</p>
-                        <a href="#"><button class="btn-carrossel-branco">Aproveitar</button></a>
+                        <h1 class="h1-fbranco">A Essência do Japão no Seu Copo</h1>
+                        <p class="p-fbranco">Sabores autênticos selecionados para refrescar o seu paladar.</p>
+                        <a href="cardapio.php"><button class="btn-carrossel-branco">Explorar Cardápio</button></a>
                     </div>
                     <img src="img/bebida-japonesa.png" class="img-carrossel4">
                 </div>

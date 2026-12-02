@@ -23,12 +23,14 @@ CREATE TABLE
 -- ==========================================================
 -- 2. MESAS (mesas.html)
 -- ==========================================================
-CREATE TABLE
-    mesas (
+CREATE TABLE mesas (
         id_mesa INT AUTO_INCREMENT PRIMARY KEY,
         nome_mesa VARCHAR(50) NOT NULL UNIQUE,
+        senha_mesa VARCHAR(255) NULL,
         status_mesa ENUM ('ativa', 'inativa') DEFAULT 'ativa'
     );
+
+ALTER TABLE mesas ADD COLUMN senha_mesa VARCHAR(255) NOT NULL AFTER nome_mesa;
 
 -- ==========================================================
 -- 3. CATEGORIAS (categorias.html)

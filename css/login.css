@@ -172,9 +172,21 @@ main {
     color: #8d0001;
     cursor: pointer;
     margin-top: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
+    padding: 0;
 
-    &:hover{
+    &:hover {
         color: #8d0001;
         text-decoration: underline;
     }
+}
+
+.links {
+    display: flex;
+    gap: 60px;
+    align-items: center;
 }

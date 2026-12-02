@@ -2,19 +2,52 @@
 require_once "data/auth-garcom.php";
 require_once "data/conexao.php";
 
+$erro_fechamento = '';
+
 // 1. Processa o fechamento da conta quando o garçom confirmar no modal
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['fechar_mesa_id'])) {
     $id_mesa_fechar = (int) $_POST['fechar_mesa_id'];
-    $forma_pagamento = $_POST['forma_pagamento'] ?? 'Pix';
+    $forma_pagamento = trim($_POST['forma_pagamento'] ?? 'Pix');
 
-    // Marca todos os pedidos em aberto dessa mesa como 'pago'
-    $stmt = $conn->prepare("UPDATE pedidos SET status = 'pago' WHERE id_mesa = ? AND status NOT IN ('cancelado', 'pago')");
-    $stmt->bind_param("i", $id_mesa_fechar);
-    $stmt->execute();
-    $stmt->close();
+    if ($id_mesa_fechar > 0) {
+        try {
+            // Garante que o ENUM da coluna status aceita 'pago'
+            $colStatus = $conn->query("SHOW COLUMNS FROM pedidos LIKE 'status'");
+            if ($colStatus && ($infoStatus = $colStatus->fetch_assoc())) {
+                if (stripos($infoStatus['Type'], 'enum') !== false && stripos($infoStatus['Type'], "'pago'") === false) {
+                    $conn->query("ALTER TABLE pedidos MODIFY COLUMN status ENUM('aguardando', 'preparando', 'concluido', 'recusado', 'pago') NOT NULL DEFAULT 'aguardando'");
+                }
+            }
 
-    header("Location: garcom.php?fechada=1");
-    exit;
+            // Verifica se a coluna forma_pagamento existe na tabela pedidos
+            $colPag = $conn->query("SHOW COLUMNS FROM pedidos LIKE 'forma_pagamento'");
+            $temFormaPag = ($colPag && $colPag->num_rows > 0);
+
+            if ($temFormaPag) {
+                $stmt = $conn->prepare("
+                    UPDATE pedidos 
+                    SET status = 'pago', forma_pagamento = ? 
+                    WHERE id_mesa = ? AND status NOT IN ('recusado', 'cancelado', 'pago')
+                ");
+                $stmt->bind_param("si", $forma_pagamento, $id_mesa_fechar);
+            } else {
+                $stmt = $conn->prepare("
+                    UPDATE pedidos 
+                    SET status = 'pago' 
+                    WHERE id_mesa = ? AND status NOT IN ('recusado', 'cancelado', 'pago')
+                ");
+                $stmt->bind_param("i", $id_mesa_fechar);
+            }
+
+            $stmt->execute();
+            $stmt->close();
+
+            header("Location: garcom.php?fechada=1");
+            exit;
+        } catch (Throwable $e) {
+            $erro_fechamento = "Erro ao fechar conta: " . $e->getMessage();
+        }
+    }
 }
 
 // 2. Busca as mesas ativas e o resumo de consumo
@@ -25,7 +58,9 @@ $sql = "
         COUNT(p.id_pedido) AS qtd_pedidos,
         COALESCE(SUM(p.valor_total), 0) AS consumo_atual
     FROM mesas m
-    LEFT JOIN pedidos p ON p.id_mesa = m.id_mesa AND p.status NOT IN ('cancelado', 'pago')
+    LEFT JOIN pedidos p 
+        ON p.id_mesa = m.id_mesa 
+        AND p.status NOT IN ('recusado', 'cancelado', 'pago')
     WHERE m.status_mesa = 'ativa'
     GROUP BY m.id_mesa, m.nome_mesa
     ORDER BY m.id_mesa ASC
@@ -45,7 +80,7 @@ $sql_itens = "
     FROM pedidos p
     INNER JOIN pedido_itens pi ON pi.id_pedido = p.id_pedido
     INNER JOIN produtos pr ON pr.id_produto = pi.id_produto
-    WHERE p.status NOT IN ('cancelado', 'pago')
+    WHERE p.status NOT IN ('recusado', 'cancelado', 'pago')
     ORDER BY p.id_pedido ASC
 ";
 
@@ -89,6 +124,12 @@ if ($res_itens) {
         <h1 class="titulo-painel">Visão Geral das Mesas</h1>
         <p class="subtitulo-painel">Acompanhe a ocupação do salão, consulte consumos e encerre contas</p>
 
+        <?php if ($erro_fechamento !== ''): ?>
+            <p style="background:#fee2e2; color:#b91c1c; padding:12px 16px; border-radius:8px; margin-bottom:16px;">
+                <?= htmlspecialchars($erro_fechamento) ?>
+            </p>
+        <?php endif; ?>
+
         <?php if (isset($_GET['fechada'])): ?>
             <p class="alerta-sucesso">Conta encerrada com sucesso! A mesa já está livre para o próximo cliente.</p>
         <?php endif; ?>
@@ -117,7 +158,7 @@ if ($res_itens) {
                     </div>
 
                     <button type="button" class="btn-fechar-conta"
-                        onclick="abrirModalConta('<?= htmlspecialchars($mesa['nome_mesa']) ?>', <?= $consumo ?>, <?= $id_mesa ?>)">
+                        onclick="abrirModalConta('<?= htmlspecialchars($mesa['nome_mesa'], ENT_QUOTES) ?>', <?= $consumo ?>, <?= $id_mesa ?>)">
                         Fechar Conta
                     </button>
                 </div>
@@ -137,7 +178,6 @@ if ($res_itens) {
                 <input type="hidden" name="fechar_mesa_id" id="inputMesaId">
                 <input type="hidden" name="forma_pagamento" id="inputFormaPagamento" value="Pix">
 
-                <!-- Caixa com a lista detalhada dos pedidos da mesa -->
                 <div class="lista-itens-box" id="modalListaItens"></div>
 
                 <div class="linha-total">
@@ -167,7 +207,6 @@ if ($res_itens) {
     <?php include "./view/footer.php"; ?>
 
     <script>
-        // Recebe do PHP os itens agrupados por ID da mesa
         const itensPorMesa = <?= json_encode($itens_por_mesa, JSON_UNESCAPED_UNICODE) ?>;
 
         function formatarReal(valor) {

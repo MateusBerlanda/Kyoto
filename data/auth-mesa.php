@@ -1,7 +1,9 @@
-<!-- MESA -->
 <?php
-session_start();
-if (!isset($_SESSION['id_mesa'])) {
-    header("Location: vincular-mesa.php");
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+if (!isset($_SESSION['id_mesa']) && !isset($_SESSION['id_funcionario'])) {
+    header("Location: login.php");
     exit;
 }

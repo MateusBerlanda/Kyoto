@@ -9,32 +9,48 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 10px 20px;
+    padding: 10px 40px;
     background-color: #950001;
     background-image: url('../img/detalhe-header-cliente.png');
     background-size: cover;
     background-position: center;
 }
 
+nav {
+    display: flex;
+    gap: 100px;
+    justify-content: center;
+
+    a {
+        position: relative;
+        text-decoration: none;
+        color: #fff;
+        font-size: 20px;
+        padding: 4px 0;
+        transition: 0.2s;
+
+        &::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background-color: #F3E7D2;
+            transition: 0.2s;
+        }
+
+        &:hover::after {
+            width: 100%;
+        }
+    }
+}
+
 .logo {
     width: 150px;
     height: auto;
-    background-color: #950001;
     padding: 5px;
-}
-
-nav {
-    display: flex;
-    gap: 30px;
-}
-
-nav a {
-    text-decoration: none;
-    color: #fff;
-    font-size: 20px;
-    font-weight: bold;
-    background-color: #950001;
-    padding: 5px 10px;
+    justify-self: start;
 }
 
 .btn-mesa {
@@ -46,5 +62,87 @@ nav a {
     font-weight: 600;
     border: none;
     border-radius: 30px;
+    text-decoration: none;
+    text-align: center;
+}
+
+.title {
+    font-size: 20px;
+    color: #fff;
+    font-weight: 600;
+}
+
+.modal-sair-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.modal-sair-card {
+    background: #a80000;
+    padding: 36px 32px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 360px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.modal-sair-card form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.input-pill {
+    background: #ffffff;
+    border-radius: 999px;
+    padding: 12px 20px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+}
+
+.input-pill input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 16px;
+    color: #333;
+    background: transparent;
+}
+
+.input-pill input::placeholder {
+    color: #777;
+}
+
+.btn-sair-modal {
+    background: #ffffff;
+    color: #b30000;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 48px;
+    font-size: 18px;
+    font-weight: 700;
     cursor: pointer;
+    margin-top: 6px;
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn-sair-modal:hover {
+    background: #f3f3f3;
+    transform: scale(1.03);
+}
+
+.erro-modal-sair {
+    color: #ffe4e4;
+    font-size: 14px;
+    margin: 0;
+    text-align: center;
 }
