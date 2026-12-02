@@ -5,13 +5,6 @@ require_once "data/conexao.php";
 $resTotal = $conn->query("SELECT COUNT(*) AS total FROM funcionarios");
 $totalFuncionarios = (int) $resTotal->fetch_assoc()['total'];
 
-if ($totalFuncionarios > 0) {
-  if (!isset($_SESSION['id_funcionario']) || $_SESSION['setor'] !== 'administracao') {
-    header("Location: login.php");
-    exit;
-  }
-}
-
 $erro = "";
 $sucesso = "";
 
@@ -22,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $senha = $_POST['senha'] ?? '';
   $confirmar = $_POST['confirmar'] ?? '';
 
-  $setoresValidos = ['Mesa', 'cozinha', 'administracao'];
+  $setoresValidos = ['cozinha', 'administracao', 'garcom'];
 
   if (strlen($nome) < 3) {
     $erro = "O nome deve ter pelo menos 3 caracteres.";
@@ -41,10 +34,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($stmtCheck->num_rows > 0) {
       $erro = "Este e-mail já está cadastrado.";
     } else {
-      $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
-
       $stmt = $conn->prepare("INSERT INTO funcionarios (nome, setor, email, senha) VALUES (?, ?, ?, ?)");
-      $stmt->bind_param("ssss", $nome, $setor, $email, $senhaHash);
+      $stmt->bind_param("ssss", $nome, $setor, $email, $senha);
 
       if ($stmt->execute()) {
         if ($totalFuncionarios === 0) {
@@ -93,7 +84,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       </p>
     <?php endif; ?>
 
-    <form class="form" action="cadastro.php" method="post">
+    <form class="form" action="cadastro.php" method="POST">
 
       <div class="linha">
         <div class="campo">
@@ -106,11 +97,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           <label for="setor">Setor</label>
           <select id="setor" name="setor" required>
             <option value="" disabled <?= empty($_POST['setor']) ? 'selected' : '' ?>>Selecione seu setor</option>
-            <option value="Mesa" <?= (($_POST['setor'] ?? '') === 'Mesa') ? 'selected' : '' ?>>Mesa</option>
-            <option value="Cozinha" <?= (($_POST['setor'] ?? '') === 'Cozinha') ? 'selected' : '' ?>>Cozinha</option>
-            <option value="Administracao" <?= (($_POST['setor'] ?? '') === 'Administracao') ? 'selected' : '' ?>
-              >Administração</option>
-            <option value="Garcom" <?= (($_POST['setor'] ?? '') === 'Garcom') ? 'selected' : '' ?>>Garçom</option>
+            <option value="cozinha" <?= (($_POST['setor'] ?? '') === 'cozinha') ? 'selected' : '' ?>>Cozinha</option>
+            <option value="administracao" <?= (($_POST['setor'] ?? '') === 'administracao') ? 'selected' : '' ?>>
+              Administração</option>
+            <option value="garcom" <?= (($_POST['setor'] ?? '') === 'garcom') ? 'selected' : '' ?>>Garçom</option>
           </select>
         </div>
       </div>
@@ -161,6 +151,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
       <button class="btn" type="submit">Cadastrar</button>
     </form>
+
+    <a href="login.php" class="btn-cadastre">Já possui uma conta? Faça login aqui!</a>
+
   </main>
 
   <script>

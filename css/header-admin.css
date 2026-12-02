@@ -20,30 +20,30 @@ nav {
     display: flex;
     gap: 100px;
     justify-content: center;
-}
 
-header a {
-    position: relative;
-    text-decoration: none;
-    color: #fff;
-    font-size: 20px;
-    padding: 4px 0;
-    transition: 0.2s;
-}
+    a {
+        position: relative;
+        text-decoration: none;
+        color: #fff;
+        font-size: 20px;
+        padding: 4px 0;
+        transition: 0.2s;
 
-header a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 0;
-    height: 2px;
-    background-color: #F3E7D2;
-    transition: 0.2s;
-}
+        &::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background-color: #F3E7D2;
+            transition: 0.2s;
+        }
 
-header a:hover::after {
-    width: 100%;
+        &:hover::after {
+            width: 100%;
+        }
+    }
 }
 
 .logo {
@@ -53,7 +53,7 @@ header a:hover::after {
     justify-self: start;
 }
 
-.sair{
+.sair {
     background-color: #fff;
     color: #950001;
     width: 100px;
@@ -62,5 +62,13 @@ header a:hover::after {
     font-weight: 600;
     border: none;
     border-radius: 30px;
+    text-decoration: none;
+    text-align: center;
     cursor: pointer;
+}
+
+.title {
+    font-size: 20px;
+    color: #fff;
+    font-weight: 600;
 }

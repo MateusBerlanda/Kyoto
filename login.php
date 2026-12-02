@@ -15,25 +15,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $resultado = $stmt->get_result();
   $funcionario = $resultado->fetch_assoc();
 
-  if (!$funcionario || !password_verify($senha, $funcionario['senha'])) {
+  $setorBanco = strtolower($funcionario['setor'] ?? '');
+  $setorForm = strtolower($setor);
+
+  if (!$funcionario || $senha !== $funcionario['senha']) {
     $erro = "E-mail ou senha incorretos.";
   } elseif ($funcionario['ativo'] != 1) {
     $erro = "Este usuário está bloqueado. Fale com a administração.";
-  } elseif ($funcionario['setor'] !== $setor) {
+  } elseif ($setorBanco !== $setorForm) {
     $erro = "O setor selecionado não corresponde ao seu cadastro.";
   } else {
-    // Salva dados na sessão
     $_SESSION['id_funcionario'] = $funcionario['id_funcionario'];
     $_SESSION['nome_funcionario'] = $funcionario['nome'];
-    $_SESSION['setor'] = $funcionario['setor'];
+    $_SESSION['setor'] = $setorBanco;
 
-    // Redireciona conforme o setor
-    if ($funcionario['setor'] === 'Administracao') {
+    if ($setorBanco === 'administracao') {
       header("Location: categorias.php");
-    } elseif ($funcionario['setor'] === 'Cozinha') {
+    } elseif ($setorBanco === 'cozinha') {
       header("Location: cozinha.php");
-    } elseif ($funcionario['setor'] === 'Garcom') {
-      header("Location: mesas.php");
+    } elseif ($setorBanco === 'garcom') {
+      header("Location: garcom.php");
     } else {
       header("Location: cardapio.php");
     }
@@ -53,30 +54,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/cadastro.css">
+  <link rel="stylesheet" href="css/login.css">
   <link rel="stylesheet" href="css/header-admin.css">
   <link rel="stylesheet" href="css/footer.css">
   <link rel="icon" type="image/png" href="img/logo-reduzida.webp">
 </head>
 
 <body>
-  <?php include "./view/header-admin.php" ?>
-
   <main>
     <h1 class="titulo">Login de administração</h1>
 
     <?php if (isset($_GET['cadastrado'])): ?>
-      <p
-        style="background:#dcfce7; color:#166534; padding:10px 14px; border-radius:8px; margin-bottom:14px; font-size:14px;">
-        Cadastro realizado! Faça login para continuar.
-      </p>
+        <p
+          style="background:#dcfce7; color:#166534; padding:10px 14px; border-radius:8px; margin-bottom:14px; font-size:14px;">
+          Cadastro realizado! Faça login para continuar.
+        </p>
     <?php endif; ?>
 
     <?php if ($erro): ?>
-      <p
-        style="background:#fee2e2; color:#991b1b; padding:10px 14px; border-radius:8px; margin-bottom:14px; font-size:14px;">
-        <?= htmlspecialchars($erro) ?>
-      </p>
+        <p
+          style="background:#fee2e2; color:#991b1b; padding:10px 14px; border-radius:8px; margin-bottom:14px; font-size:14px;">
+          <?= htmlspecialchars($erro) ?>
+        </p>
     <?php endif; ?>
 
     <form class="form" action="login.php" method="post">
@@ -91,10 +90,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           <label for="setor">Setor</label>
           <select id="setor" name="setor" required>
             <option value="" disabled selected>Selecione seu setor</option>
-            <option value="Mesa">Mesa</option>
-            <option value="Cozinha">Cozinha</option>
-            <option value="Administracao">Administração</option>
-            <option value="Garcom">Garçom</option>
+            <option value="cozinha">Cozinha</option>
+            <option value="administracao">Administração</option>
+            <option value="garcom">Garçom</option>
           </select>
         </div>
       </div>
@@ -126,8 +124,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
       <button class="btn" type="submit">Entrar</button>
     </form>
+
+    <a href="cadastro.php" class="btn-cadastre">Não possui conta? Faça cadastro aqui!</a>
+
   </main>
-  <?php include "./view/footer.php" ?>
 
   <script>
     const inputSenha = document.getElementById('senha');

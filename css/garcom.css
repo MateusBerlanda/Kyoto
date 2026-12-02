@@ -1,0 +1,321 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #faf6f4;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main.container {
+    flex: 1;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+}
+
+.titulo-painel {
+    font-size: 28px;
+    font-weight: 700;
+    color: #781c24;
+    margin-bottom: 4px;
+}
+
+.subtitulo-painel {
+    font-size: 15px;
+    color: #7a7a7a;
+    margin-bottom: 24px;
+}
+
+.alerta-sucesso {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+/* Grid de cartões das mesas */
+.grid-mesas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 22px;
+}
+
+.card-mesa {
+    background: #fff;
+    border: 1.5px solid #c98a8e;
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-mesa:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(120, 28, 36, 0.1);
+}
+
+.card-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.nome-mesa {
+    font-size: 18px;
+    font-weight: 700;
+    color: #781c24;
+}
+
+.qtd-pedidos {
+    font-size: 12px;
+    color: #7a7a7a;
+    margin-top: 2px;
+}
+
+/* Badges Ocupada / Livre */
+.badge-status {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 14px;
+    border-radius: 20px;
+}
+
+.badge-ocupada {
+    background-color: #f3d5d7;
+    color: #8a232b;
+}
+
+.badge-livre {
+    background-color: #d5e8dc;
+    color: #2e6f40;
+}
+
+/* Caixa de consumo atual */
+.box-consumo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1.2px solid #c98a8e;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 13px;
+    color: #666;
+}
+
+.box-consumo strong {
+    color: #781c24;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.btn-fechar-conta {
+    width: 100%;
+    padding: 10px;
+    background-color: #781c24;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-fechar-conta:hover {
+    background-color: #5c1319;
+}
+
+/* Modal Fechar Conta */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal-box {
+    background: #fff;
+    width: 100%;
+    max-width: 540px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+}
+
+.modal-header {
+    background: #8a0000;
+    color: #fff;
+    padding: 20px 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.modal-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.modal-close:hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.modal-body {
+    padding: 26px;
+    font-size: 15px;
+}
+
+/* Caixa com a lista de itens consumidos */
+.lista-itens-box {
+    border: 1.5px solid #c98a8e;
+    border-radius: 10px;
+    padding: 14px 16px;
+    max-height: 220px;
+    overflow-y: auto;
+    background-color: #fffdfd;
+}
+
+.item-consumido {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px dashed #eee;
+    font-size: 14px;
+    color: #333;
+}
+
+.item-consumido:last-child {
+    border-bottom: none;
+}
+
+.item-consumido strong {
+    color: #8a0000;
+    margin-right: 4px;
+}
+
+.sem-itens {
+    text-align: center;
+    color: #888;
+    font-size: 14px;
+    padding: 12px 0;
+}
+
+.linha-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #ddd;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.linha-total span:last-child {
+    color: #8a0000;
+}
+
+.titulo-pagamento {
+    margin-top: 22px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #333;
+}
+
+.pagamentos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 14px 0 24px;
+}
+
+.btn-pag {
+    padding: 12px;
+    border: 1.5px solid #8a0000;
+    background: #fff;
+    color: #8a0000;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: 0.2s;
+}
+
+.btn-pag.ativo,
+.btn-pag:hover {
+    background: #8a0000;
+    color: #fff;
+}
+
+.modal-acoes {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-cancelar {
+    flex: 1;
+    padding: 13px;
+    border: 1px solid #ccc;
+    background: #fff;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: background 0.2s;
+}
+
+.btn-cancelar:hover {
+    background: #f5f5f5;
+}
+
+.btn-confirmar {
+    flex: 2;
+    padding: 13px;
+    border: none;
+    background: #237a3b;
+    color: #fff;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: background 0.2s;
+}
+
+.btn-confirmar:hover:not(:disabled) {
+    background: #1b612e;
+}

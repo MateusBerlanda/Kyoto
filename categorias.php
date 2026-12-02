@@ -1,4 +1,5 @@
 <?php
+require_once "data/auth-admin.php";
 require_once "data/conexao.php";
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

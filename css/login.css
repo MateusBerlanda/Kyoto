@@ -1,0 +1,180 @@
+:root {
+    --vinho: #8d0001;
+    --vermelho: #b00a0a;
+    --creme: #f8f5f3;
+    --tinta: #141414;
+    --cinza: #6b6360;
+    --raio: 12px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0px;
+    padding: 0px;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Poppins", system-ui, sans-serif;
+    background-image: url('../img/background-cadastro.png');
+    background-color: var(--creme);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.titulo {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--vinho);
+    text-align: center;
+}
+
+.form {
+    width: min(100%, 620px);
+    margin-top: 30px;
+    display: grid;
+    row-gap: 18px;
+}
+
+.linha {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 18px;
+}
+
+.campo {
+    display: grid;
+    gap: 7px;
+    min-width: 0
+}
+
+.campo label {
+    font-size: .95rem;
+    font-weight: 600
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    height: 46px;
+    padding: 0 16px;
+    font: 500 .85rem "Poppins", system-ui, sans-serif;
+    color: var(--tinta);
+    background-color: #fff;
+    border: 2px solid var(--vermelho);
+    border-radius: 16px;
+    outline: none;
+}
+
+.campo input::placeholder {
+    color: var(--cinza);
+}
+
+.campo select {
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    padding-right: 38px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' fill='none' stroke='%23141414' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l7 7 7-7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
+
+.campo select:invalid {
+    color: var(--cinza)
+}
+
+.campo select option {
+    color: var(--tinta)
+}
+
+.campo input:focus-visible,
+.campo select:focus-visible {
+    box-shadow: 0 0 0 3px #b00a0a40
+}
+
+.senha-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.senha-wrapper input {
+    padding-right: 46px;
+}
+
+.btn-olho {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--tinta);
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-olho:hover {
+    color: var(--vermelho);
+}
+
+.btn {
+    padding: 0 28px;
+    height: 46px;
+    margin-top: 20px;
+    font: 600 1rem "Poppins", system-ui, sans-serif;
+    color: #fff;
+    background: var(--vermelho);
+    border: 0;
+    border-radius: var(--raio);
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: var(--vinho)
+}
+
+.btn:focus-visible {
+    outline: 3px solid var(--tinta);
+    outline-offset: 3px
+}
+
+.alt {
+    text-align: center;
+    font-size: .85rem;
+    color: var(--cinza)
+}
+
+.alt a {
+    color: var(--vermelho);
+    font-weight: 600
+}
+
+.btn-cadastre {
+    text-decoration: none;
+    font-weight: 600;
+    color: #8d0001;
+    cursor: pointer;
+    margin-top: 20px;
+
+    &:hover{
+        color: #8d0001;
+        text-decoration: underline;
+    }
+}

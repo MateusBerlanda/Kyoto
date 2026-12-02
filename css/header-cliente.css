@@ -28,7 +28,7 @@ nav {
     gap: 30px;
 }
 
-nav a{
+nav a {
     text-decoration: none;
     color: #fff;
     font-size: 20px;
@@ -37,12 +37,14 @@ nav a{
     padding: 5px 10px;
 }
 
-.btn-mesa{
-    padding: 10px 20px;
-    color: #950001; 
-    background-color: #fff; 
-    border: none;
+.btn-mesa {
+    background-color: #fff;
+    color: #950001;
+    width: 100px;
+    padding: 10px;
     font-size: 16px;
-    font-weight: bold;
-    border-radius: 20px;
+    font-weight: 600;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
 }

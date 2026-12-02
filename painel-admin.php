@@ -1,4 +1,5 @@
 <?php
+require_once "data/auth-admin.php";
 require_once "data/conexao.php";
 
 $resCategorias = $conn->query("SELECT id_categoria, nome FROM categorias WHERE status = 'ativo' ");

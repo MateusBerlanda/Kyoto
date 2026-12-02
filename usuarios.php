@@ -31,10 +31,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $resultado = $conn->query("SELECT * FROM funcionarios ORDER BY nome ASC");
 
 $setores = [
-    'Administracao' => 'Administração',
-    'Garcom' => 'Garçom',
-    'Cozinha' => 'Cozinha',
-    'Mesa' => 'Mesa'
+    'administracao' => 'Administração',
+    'garcom' => 'Garçom',
+    'cozinha' => 'Cozinha'
 ];
 ?>
 <!DOCTYPE html>
@@ -136,10 +135,9 @@ $setores = [
                     <div class="input-group">
                         <label for="setor">Setor</label>
                         <select id="setor" name="setor" required>
-                            <option value="Administracao">Administração</option>
-                            <option value="Garcom">Garçom</option>
-                            <option value="Cozinha">Cozinha</option>
-                            <option value="Mesa">Mesa</option>
+                            <option value="administracao">Administração</option>
+                            <option value="garcom">Garçom</option>
+                            <option value="cozinha">Cozinha</option>
                         </select>
                     </div>
 

@@ -1,5 +1,6 @@
 <?php
-require_once 'data/conexao.php';
+require_once "data/auth-mesa.php";
+require_once "data/conexao.php";
 
 $id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
 $produtoSelecionado = null;

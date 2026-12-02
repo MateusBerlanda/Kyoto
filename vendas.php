@@ -1,3 +1,9 @@
+<?php
+require_once "data/auth-admin.php";
+require_once "data/conexao.php";
+
+?>
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -9,6 +15,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/vendas.css">
+    <link rel="stylesheet" href="css/header-admin.css">
+    <link rel="stylesheet" href="css/footer.css">
     <link rel="icon" type="image/png" href="img/logo-reduzida.webp">
 </head>
 
@@ -16,7 +24,7 @@
     <?php include "./view/header-admin.php" ?>
 
     <main class="container-adm">
-        <header class="top-adm">
+        <div class="top-adm">
             <h1>Painel de Vendas</h1>
 
             <form method="GET" class="filtro-data">
@@ -24,7 +32,7 @@
                     value="<?= $_GET['data'] ?? date('Y-m-d') ?>">
                 <button type="submit" class="btn-filtrar">Consultar</button>
             </form>
-        </header>
+        </div>
 
         <!-- RESUMO -->
         <section class="resumo-vendas">

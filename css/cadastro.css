@@ -166,17 +166,15 @@ main {
   font-weight: 600
 }
 
+.btn-cadastre {
+  text-decoration: none;
+  font-weight: 600;
+  color: #8d0001;
+  cursor: pointer;
+  margin-top: 20px;
 
-@media (max-width:560px) {
-  .topo {
-    padding: 0 18px
-  }
-
-  main {
-    padding-top: 32px
-  }
-
-  .linha {
-    grid-template-columns: 1fr
+  &:hover {
+    color: #8d0001;
+    text-decoration: underline;
   }
 }

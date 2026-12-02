@@ -1,3 +1,9 @@
+<?php
+require_once "data/auth-mesa.php";
+require_once "data/conexao.php";
+
+?>
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 

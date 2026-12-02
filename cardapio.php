@@ -1,5 +1,6 @@
 <?php
-require_once 'data/conexao.php';
+require_once "data/auth-mesa.php";
+require_once "data/conexao.php";
 
 // 1. Busca as categorias ativas para montar os botões de filtro
 $sqlCategorias = "SELECT id_categoria, nome FROM categorias WHERE status = 'ativo' ORDER BY id_categoria ASC";
@@ -18,6 +19,7 @@ if (!$resultado) {
     die("Erro na consulta: " . $conn->error);
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="pt-br">
 
