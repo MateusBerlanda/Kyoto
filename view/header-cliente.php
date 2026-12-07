@@ -83,7 +83,7 @@
     });
 
     let tempoInativo;
-    const tempoLimite = 2000;
+    const tempoLimite = 50000;
 
     function redirecionar() {
         window.location.href = "carrossel.php";

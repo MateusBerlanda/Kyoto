@@ -34,7 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       $_SESSION['setor'] = $setorBanco;
 
       if ($setorBanco === 'administracao') {
-        header("Location: categorias.php");
+        header("Location: painel-admin.php");
       } elseif ($setorBanco === 'cozinha') {
         header("Location: cozinha.php");
       } elseif ($setorBanco === 'garcom') {
@@ -164,13 +164,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <input type="hidden" name="tipo_login" value="mesa">
 
       <div class="campo">
-        <label for="mesa">Nome e número da mesa</label>
-        <input id="mesa" name="mesa" type="text" placeholder="Ex: Mesa 01 ou 1"
+        <label for="mesa">Nome e número da mesa:</label>
+        <input id="mesa" name="mesa" type="text" placeholder="Ex: Mesa 1"
           value="<?= htmlspecialchars($_POST['mesa'] ?? '') ?>" required>
       </div>
 
       <div class="campo">
-        <label for="senha_mesa">Senha da mesa</label>
+        <label for="senha_mesa">Senha da mesa:</label>
         <div class="senha-wrapper">
           <input type="password" id="senha_mesa" name="senha_mesa" required placeholder="Digite a senha da mesa">
         </div>

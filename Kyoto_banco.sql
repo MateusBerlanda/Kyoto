@@ -4,11 +4,8 @@ CREATE DATABASE Kyoto;
 
 USE Kyoto;
 
--- ==========================================================
--- 1. FUNCIONÁRIOS (cadastro.html / login.html)
--- ==========================================================
-CREATE TABLE
-    funcionarios (
+-- Funcionários
+CREATE TABLE funcionarios (
         id_funcionario INT AUTO_INCREMENT PRIMARY KEY,
         nome VARCHAR(100) NOT NULL,
         setor ENUM ('cozinha', 'administracao', 'garcom') NOT NULL,
@@ -17,33 +14,23 @@ CREATE TABLE
         ativo TINYINT (1) DEFAULT 1,
         criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );
-    
-    select * FROM funcionarios;
 
--- ==========================================================
--- 2. MESAS (mesas.html)
--- ==========================================================
+-- Mesas
 CREATE TABLE mesas (
         id_mesa INT AUTO_INCREMENT PRIMARY KEY,
         nome_mesa VARCHAR(50) NOT NULL UNIQUE,
-        senha_mesa VARCHAR(255) NULL,
+        senha_mesa VARCHAR(255) NOT NULL,
         status_mesa ENUM ('ativa', 'inativa') DEFAULT 'ativa'
     );
 
-ALTER TABLE mesas ADD COLUMN senha_mesa VARCHAR(255) NOT NULL AFTER nome_mesa;
-
--- ==========================================================
--- 3. CATEGORIAS (categorias.html)
--- ==========================================================
+-- Categorias
 CREATE TABLE categorias (
         id_categoria INT AUTO_INCREMENT PRIMARY KEY,
         nome VARCHAR(60) NOT NULL UNIQUE,
         status ENUM ('ativo', 'inativo') DEFAULT 'ativo'
     );
 
--- ==========================================================
--- 4. PRODUTOS (cardapio.html / produto.html / painel-admin.html)
--- ==========================================================
+-- Produtos
 CREATE TABLE produtos (
         id_produto INT AUTO_INCREMENT PRIMARY KEY,
         id_categoria INT NOT NULL,
@@ -60,9 +47,7 @@ CREATE TABLE produtos (
         FOREIGN KEY (id_categoria) REFERENCES categorias (id_categoria)
     );
 
--- ==========================================================
--- 5. GRUPOS DE OPÇÕES E OPÇÕES (Ex: Sabor do Temaki, Caldo do Lámen)
--- ==========================================================
+-- Opções
 CREATE TABLE grupos_opcoes (
         id_grupo INT AUTO_INCREMENT PRIMARY KEY,
         id_produto INT NOT NULL,
@@ -80,9 +65,8 @@ CREATE TABLE opcoes (
         FOREIGN KEY (id_grupo) REFERENCES grupos_opcoes (id_grupo) ON DELETE CASCADE
     );
 
--- ==========================================================
--- 6. PEDIDOS E ITENS DO PEDIDO (carrinho / pedido / cozinha / vendas)
--- ==========================================================
+
+-- Pedidos
 CREATE TABLE pedidos (
         id_pedido INT AUTO_INCREMENT PRIMARY KEY,
         id_mesa INT NOT NULL,

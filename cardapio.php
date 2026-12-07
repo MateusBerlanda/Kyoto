@@ -42,6 +42,10 @@ if (!$resultado) {
     <?php include "./view/header-cliente.php" ?>
 
     <main class="container-cardapio">
+        <div class="titulo-cardapio">
+            <h2>Bem-vindo ao Kyoto!</h2>
+            <p>Escolha seus pratos favoritos e faça seu pedido direto da mesa.</p>
+        </div>
         <section class="filtros-cardapio">
             <div class="busca-box">
                 <input type="text" id="campo-busca" placeholder="Buscar prato">

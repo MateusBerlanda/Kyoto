@@ -1,0 +1,76 @@
+/* ==========================================================
+   KYOTO · TEMA GLOBAL
+   Paleta de cores e tipografia únicas para todo o sistema.
+   Carregue este arquivo ANTES do CSS específico de cada página.
+   Para mudar uma cor no sistema inteiro, altere só aqui.
+   ========================================================== */
+
+:root {
+    /* ---------- Tipografia ---------- */
+    --fonte: "Poppins", system-ui, sans-serif;
+
+    --fs-titulo-pagina: 32px;
+    /* h1 das telas */
+    --fs-subtitulo: 16px;
+    /* texto de apoio abaixo do h1 */
+    --fs-pequeno: 13px;
+
+    /* ---------- Marca: vermelho Kyoto (área do cliente) ---------- */
+    --cor-vermelho: #b10203;
+    --cor-vermelho-escuro: #950001;
+    /* header, rodapé e hover */
+
+    /* ---------- Marca: vinho (área administrativa) ---------- */
+    --cor-vinho: #701c27;
+    --cor-vinho-hover: #8a2432;
+    --cor-vinho-suave: #f3d5d7;
+    /* badges */
+    --cor-vinho-fundo: #f8eff0;
+    /* hover de botões claros */
+
+    /* ---------- Neutras ---------- */
+    --cor-branco: #ffffff;
+    --cor-fundo: #f8f5f3;
+    /* fundo das páginas */
+    --cor-fundo-claro: #fcfaf9;
+    /* áreas internas de cards */
+    --cor-neutro: #f0ece9;
+    /* botões secundários / colunas */
+    --cor-neutro-hover: #e4deda;
+    --cor-creme: #f3e7d2;
+    /* detalhes (sublinhado do menu, chips) */
+
+    --cor-texto: #141414;
+    --cor-texto-secundario: #333333;
+    --cor-texto-suave: #6b6360;
+
+    --cor-borda: #d6cfca;
+    /* inputs e contornos */
+    --cor-borda-clara: #ebe5e2;
+    /* divisórias */
+    --cor-desabilitado: #b5a8a9;
+
+    /* ---------- Status ---------- */
+    --cor-sucesso: #4c8d6f;
+    --cor-sucesso-escuro: #315242;
+    --cor-sucesso-claro: #e6f2ec;
+
+    --cor-alerta: #bc5515;
+    --cor-alerta-claro: #fef3c7;
+
+    --cor-erro: #dc2626;
+    --cor-erro-escuro: #991b1b;
+    --cor-erro-claro: #fbeaea;
+}
+
+body {
+    font-family: var(--fonte);
+    color: var(--cor-texto);
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
